@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Taller Mecánico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestión de Taller Mecánico</h1>
+        <nav>
+            <ul>
+                <li><a href="#clientes">Clientes</a></li>
+                <li><a href="#vehiculos">Vehículos</a></li>
+                <li><a href="#turnos">Turnos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#ordenes">Órdenes de Servicio</a></li>
+                <li><a href="#pagos">Pagos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="login">
+            <h2>Login</h2>
+            <form>
+                <label for="usuario">Usuario:</label>
+                <input type="text" id="usuario" name="usuario"><br>
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password"><br>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+        </section>
+
+        <section id="clientes">
+            <h2>Gestión de Clientes</h2>
+            <button onclick="showForm('clienteForm')">Crear Cliente</button>
+            <div id="clienteForm" style="display:none;">
+                <form onsubmit="addCliente(event)">
+                    <label>Nombre: <input type="text" id="clienteNombre" required></label><br>
+                    <label>Teléfono: <input type="text" id="clienteTelefono"></label><br>
+                    <label>Correo: <input type="email" id="clienteCorreo"></label><br>
+                    <label>Dirección: <input type="text" id="clienteDireccion"></label><br>
+                    <button type="submit">Guardar</button>
+                    <button type="button" onclick="hideForm('clienteForm')">Cancelar</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="clienteTableBody">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="vehiculos">
+            <h2>Gestión de Vehículos</h2>
+            <button>Registrar Vehículo</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Placa</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Año</th>
+                        <th>Color</th>
+                        <th>ID Cliente</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="turnos">
+            <h2>Gestión de Turnos</h2>
+            <button>Crear Turno</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th>ID Vehículo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="servicios">
+            <h2>Gestión de Servicios</h2>
+            <button>Crear Servicio</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Costo Base</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="ordenes">
+            <h2>Gestión de Órdenes de Servicio</h2>
+            <button>Crear Orden</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Costo Total</th>
+                        <th>Observaciones</th>
+                        <th>ID Turno</th>
+                        <th>ID Servicio</th>
+                        <th>Fecha Creación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="pagos">
+            <h2>Gestión de Pagos</h2>
+            <button>Registrar Pago</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Monto</th>
+                        <th>Método de Pago</th>
+                        <th>Fecha Pago</th>
+                        <th>ID Orden</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Equipo 2 - Taller Mecánico</p>
+    <script src="script.js"></script>
+</body>
+</html>
